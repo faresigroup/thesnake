@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="https://i.postimg.cc/Ss6ZZCY6/MY-WEBSITE-ICON.jpg">
+<title>THE SNAKE | Creative Designer & Visual Artist</title>
+<meta name="description" content="THE SNAKE — Hossam Mohamed. Egyptian graphic designer & visual artist: album art, branding, 3D art, posters and digital illustration. Browse the portfolio and full visual archive.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="THE SNAKE | Creative Designer & Visual Artist">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#050505;--bg2:#0a0a0a;--bg3:#111114;
+--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+--text:#f0ece4;--muted:rgba(240,236,228,0.5);
+--accent:#c8a96e;--accent2:#9b6fff;--accent3:#4fd1c5;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:none}
+#cursor{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(200,169,110,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;will-change:transform}
+#loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem;transition:opacity .8s,visibility .8s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;letter-spacing:.4em;color:var(--text);text-transform:uppercase}
+.loader-bar-wrap{width:200px;height:1px;background:rgba(255,255,255,.1)}
+.loader-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .05s linear}
+.loader-pct{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--muted);letter-spacing:.2em}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:orbFloat 8s ease-in-out infinite alternate}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(155,111,255,.18),transparent 70%);top:-200px;right:-100px;animation-duration:9s}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(200,169,110,.12),transparent 70%);bottom:10%;left:-100px;animation-duration:11s;animation-delay:-3s}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,rgba(79,209,197,.1),transparent 70%);top:40%;right:20%;animation-duration:13s;animation-delay:-6s}
+@keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,40px) scale(1.1)}}
+body::before{content:'';position:fixed;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .3s}
+nav.scrolled{background:rgba(5,5,5,.88);backdrop-filter:blur(24px);padding:1rem 4rem;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:transparent;border:1px solid var(--border2);color:var(--text);padding:.55rem 1.4rem;font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:none;text-decoration:none;transition:all .3s}
+.nav-cta:hover{background:var(--glass2);border-color:var(--accent);color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--text);display:block;transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(5,5,5,.97);backdrop-filter:blur(40px);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .3s}
+.mobile-menu a:hover{color:var(--accent)}
+#hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(155,111,255,.08),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(200,169,110,.06),transparent 50%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%)}
+.hero-content{position:relative;z-index:5;text-align:center;max-width:1000px;padding:0 2rem}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.4em;color:var(--accent);text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(4rem,12vw,11rem);font-weight:800;line-height:.9;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(135deg,#f0ece4 0%,rgba(240,236,228,.6) 40%,#c8a96e 70%,#9b6fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s .7s forwards}
+.hero-title{font-size:clamp(.9rem,2.5vw,1.1rem);color:var(--muted);letter-spacing:.25em;text-transform:uppercase;font-weight:400;margin-bottom:3rem;opacity:0;animation:fadeUp .8s .9s forwards}
+.hero-title span{color:var(--accent3)}
+.hero-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s 1.1s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:#050505;padding:.85rem 2.2rem;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);opacity:0;transition:opacity .3s}
+.btn-primary:hover::before{opacity:1}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(200,169,110,.25)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--text);border:1px solid var(--border2);padding:.85rem 2.2rem;font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .3s}
+.btn-ghost:hover{background:var(--glass2);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeUp .8s 1.4s forwards}
+.hero-scroll span{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+section{position:relative;z-index:5}
+.section-label{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.4em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.section-title em{font-style:normal;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(240,236,228,.3)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s,transform .8s}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s,transform .8s}
+.reveal-right.visible{opacity:1;transform:none}
+#about{padding:10rem 4rem;background:linear-gradient(to bottom,var(--bg),var(--bg3))}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-image-wrap{position:relative}
+.about-img-frame{position:relative;background:var(--glass);border:1px solid var(--border);padding:1.5rem}
+.about-img-frame::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,rgba(200,169,110,.3),transparent 50%,rgba(155,111,255,.2));z-index:-1}
+.about-real-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block}
+.about-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--bg3);border:1px solid var(--border2);padding:1rem 1.5rem}
+.about-badge .num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--accent);line-height:1}
+.about-badge .label{font-size:.7rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.about-text .section-title{margin-bottom:2rem}
+.about-bio{color:var(--muted);line-height:1.9;font-size:1.02rem;margin-bottom:1.5rem}
+.about-skills{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem}
+.skill-tag{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;padding:.35rem .9rem;border:1px solid var(--border);color:var(--muted);transition:all .3s}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent);background:rgba(200,169,110,.06)}
+#stats{padding:6rem 4rem;background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;text-align:center}
+.stat-item{padding:2rem 1rem;position:relative}
+.stat-item::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:var(--border)}
+.stat-item:last-child::after{display:none}
+.stat-num{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;line-height:1;color:var(--text);margin-bottom:.5rem}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* tickers */
+.tickers-wrap{position:relative;z-index:5;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg3)}
+.ticker-row{overflow:hidden;display:flex;align-items:center;height:80px;border-bottom:1px solid var(--border)}
+.ticker-row--bottom{height:56px;border-bottom:none;background:rgba(200,169,110,.04)}
+.ticker-track{display:flex;align-items:center;gap:0;white-space:nowrap;animation:tickerScroll 32s linear infinite;will-change:transform}
+.ticker-track--reverse{animation:tickerScrollRev 26s linear infinite}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes tickerScrollRev{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.tickers-wrap:hover .ticker-track{animation-play-state:paused}
+.t-img-item{display:flex;align-items:center;gap:1rem;padding:0 1.2rem;flex-shrink:0}
+.t-img-box{width:54px;height:54px;border:1px solid var(--border2);overflow:hidden;flex-shrink:0;transition:border-color .3s}
+.t-img-box img{width:100%;height:100%;object-fit:cover;display:block}
+.t-img-box:hover{border-color:var(--accent)}
+.t-img-label{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-weight:500}
+.t-sep{color:var(--accent);font-size:.7rem;padding:0 .5rem;opacity:.5}
+.t-name-item{display:flex;align-items:center;gap:1.6rem;padding:0 1.6rem;flex-shrink:0}
+.t-name-text{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:.35em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+.t-name-text .hl{color:var(--accent)}
+.t-name-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;opacity:.7}
+.t-name-tag{font-family:'Cairo',sans-serif;font-size:.85rem;letter-spacing:0;color:rgba(155,111,255,.9);white-space:nowrap;border:1px solid rgba(155,111,255,.25);padding:.15rem .7rem;font-weight:600}
+/* portfolio */
+#portfolio{padding:10rem 4rem;background:linear-gradient(to bottom,var(--bg3),var(--bg))}
+.portfolio-header{max-width:1200px;margin:0 auto 4rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.portfolio-filters{display:flex;gap:.6rem;flex-wrap:wrap}
+.filter-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.45rem 1rem;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:none;transition:all .3s}
+.filter-btn:hover,.filter-btn.active{background:var(--glass2);border-color:var(--border2);color:var(--text)}
+.filter-btn.active{border-color:var(--accent);color:var(--accent)}
+/* masonry grid */
+.portfolio-grid{max-width:1200px;margin:0 auto;columns:3;gap:1.2rem}
+.portfolio-item{break-inside:avoid;margin-bottom:1.2rem;position:relative;overflow:hidden;cursor:none;border:1px solid var(--border);transition:border-color .4s}
+.portfolio-item:hover{border-color:rgba(200,169,110,.45)}
+.portfolio-img{width:100%;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.portfolio-item:hover .portfolio-img{transform:scale(1.05)}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.95) 0%,rgba(5,5,5,.4) 40%,transparent 70%);opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-cat{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;font-weight:600}
+.portfolio-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.2}
+.portfolio-icon{position:absolute;top:1rem;right:1rem;width:36px;height:36px;background:var(--glass2);backdrop-filter:blur(8px);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;transform:translateY(-8px);opacity:0;transition:all .3s;font-size:1rem}
+.portfolio-item:hover .portfolio-icon{transform:translateY(0);opacity:1}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border:1px solid var(--border2)}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;font-size:1.5rem;color:var(--text);background:var(--glass2);border:1px solid var(--border2);width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s}
+.lightbox-close:hover{border-color:var(--accent);color:var(--accent)}
+.lightbox-name{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-family:'Syne',sans-serif;font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* pricing */
+#pricing{padding:10rem 4rem;background:var(--bg3);border-top:1px solid var(--border)}
+.pricing-inner{max-width:1100px;margin:0 auto}
+.pricing-header{text-align:center;margin-bottom:5rem}
+.pricing-header .section-label{justify-content:center;display:flex}
+.pricing-header .section-title{margin-bottom:1rem}
+.pricing-header p{color:var(--muted);font-size:1.05rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start}
+.pricing-card{background:var(--glass);border:1px solid var(--border);padding:2.5rem;position:relative;overflow:hidden;transition:all .4s}
+.pricing-card:hover{transform:translateY(-8px);border-color:var(--border2);background:var(--glass2)}
+.pricing-card.featured{border-color:rgba(200,169,110,.35);background:linear-gradient(135deg,rgba(200,169,110,.06),rgba(155,111,255,.04))}
+.pricing-card.featured:hover{border-color:var(--accent)}
+.pricing-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.03),transparent);pointer-events:none}
+.pricing-badge{position:absolute;top:1.5rem;right:1.5rem;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;background:var(--accent);color:#050505;padding:.25rem .7rem}
+.pricing-tier{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;font-weight:600}
+.pricing-price{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;line-height:1;margin-bottom:.4rem;color:var(--text)}
+.pricing-price-note{font-size:.78rem;color:var(--muted);margin-bottom:2rem}
+.pricing-features{list-style:none;margin-bottom:2.5rem;display:flex;flex-direction:column;gap:.8rem}
+.pricing-features li{display:flex;align-items:center;gap:.7rem;font-size:.9rem;color:var(--muted)}
+.pricing-features li::before{content:'';width:16px;height:1px;background:var(--accent);flex-shrink:0}
+.pricing-features li.dim{opacity:.4}
+.pricing-features li.dim::before{background:var(--muted)}
+/* WhatsApp pricing btn */
+.pricing-btn{display:block;text-align:center;padding:.85rem;border:1px solid var(--border2);color:var(--text);text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;transition:all .3s;cursor:none}
+.pricing-card.featured .pricing-btn{background:var(--accent);border-color:var(--accent);color:#050505}
+.pricing-btn:hover{background:var(--glass2);border-color:var(--accent);color:var(--accent)}
+.pricing-card.featured .pricing-btn:hover{background:#b8942a;border-color:#b8942a;color:#050505}
+/* testimonials */
+#testimonials{padding:10rem 4rem;background:var(--bg);overflow:hidden}
+.testimonials-inner{max-width:900px;margin:0 auto;text-align:center}
+.testimonials-header{margin-bottom:5rem}
+.testimonials-header .section-label{justify-content:center;display:flex}
+.testimonial-track{position:relative;min-height:280px}
+.testimonial{position:absolute;inset:0;opacity:0;transform:translateX(30px);transition:all .6s;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2rem}
+.testimonial.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.testimonial-quote{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:500;line-height:1.5;color:var(--text);position:relative;padding:0 2rem}
+.testimonial-quote::before{content:'\201C';position:absolute;top:-.5rem;left:0;font-size:4rem;color:var(--accent);opacity:.6;font-family:'Georgia',serif;line-height:1}
+.testimonial-author{display:flex;align-items:center;gap:1rem}
+.author-avatar{width:52px;height:52px;border-radius:50%;border:1px solid var(--border2);overflow:hidden;background:linear-gradient(135deg,var(--bg3),#1a1020);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--accent)}
+.author-info{text-align:left}
+.author-name{font-weight:700;font-size:.95rem;margin-bottom:.2rem}
+.author-role{font-size:.75rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.testimonial-dots{display:flex;gap:.7rem;justify-content:center;margin-top:3rem}
+.t-dot{width:24px;height:2px;background:var(--border2);cursor:none;transition:all .3s}
+.t-dot.active{background:var(--accent);width:40px}
+/* contact */
+#contact{padding:10rem 4rem;background:linear-gradient(to bottom,var(--bg),var(--bg3));border-top:1px solid var(--border)}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:start}
+.contact-info .section-title{margin-bottom:1.5rem}
+.contact-bio{color:var(--muted);line-height:1.9;margin-bottom:3rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem;margin-bottom:3rem}
+.contact-link-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--border);background:var(--glass);color:var(--text);text-decoration:none;transition:all .3s}
+.contact-link-item:hover{border-color:var(--accent);background:rgba(200,169,110,.06);transform:translateX(4px)}
+.contact-link-icon{font-size:1rem;color:var(--accent)}
+.contact-link-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.contact-link-val{font-weight:600;font-size:.9rem}
+.social-links{display:flex;gap:.8rem}
+.social-btn{width:42px;height:42px;border:1px solid var(--border);background:var(--glass);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.7rem;text-decoration:none;transition:all .3s;font-weight:700;font-family:'Space Mono',monospace}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(200,169,110,.08);transform:translateY(-3px)}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-group label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.form-group input,.form-group select,.form-group textarea{background:var(--glass);border:1px solid var(--border);color:var(--text);padding:.9rem 1.1rem;font-family:'Space Grotesk',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s,background .3s;resize:none;appearance:none;-webkit-appearance:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(240,236,228,.2)}
+.form-group select{color:var(--muted)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(200,169,110,.5);background:rgba(200,169,110,.03)}
+.form-group select option{background:#111114;color:var(--text)}
+.form-group textarea{min-height:130px}
+.form-submit{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--accent);color:#050505;padding:1.1rem 2rem;border:none;cursor:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;width:100%}
+.form-submit:hover{background:#b8942a;transform:translateY(-2px);box-shadow:0 16px 40px rgba(200,169,110,.25)}
+.form-submit svg{transition:transform .3s;flex-shrink:0}
+.form-submit:hover svg{transform:translateX(4px)}
+footer{background:var(--bg3);border-top:1px solid var(--border);padding:4rem 4rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4rem;gap:2rem;flex-wrap:wrap}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem}
+.footer-logo span{color:var(--accent)}
+.footer-tagline{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.footer-nav{display:flex;gap:4rem;flex-wrap:wrap}
+.footer-nav-col h5{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;font-weight:600}
+.footer-nav-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-nav-col a{font-size:.88rem;color:rgba(240,236,228,.5);text-decoration:none;transition:color .3s}
+.footer-nav-col a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.75rem;letter-spacing:.1em;color:var(--muted)}
+.footer-social{display:flex;gap:.7rem}
+.divider{width:40px;height:1px;background:var(--accent);margin:1.5rem 0}
+#mouse-glow{position:fixed;pointer-events:none;z-index:2;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,110,.06),transparent 70%);transform:translate(-50%,-50%);transition:transform .08s linear}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+@media(max-width:1024px){
+.about-inner{grid-template-columns:1fr;gap:4rem}
+.about-image-wrap{max-width:400px;margin:0 auto}
+.stats-inner{grid-template-columns:repeat(3,1fr)}
+.stat-item:nth-child(3)::after{display:none}
+.portfolio-grid{columns:2}
+.pricing-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+.contact-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+nav{padding:1.2rem 1.5rem}
+nav.scrolled{padding:.9rem 1.5rem}
+.nav-links,.nav-cta{display:none}
+.hamburger{display:flex}
+#about,#portfolio,#stats,#pricing,#testimonials,#contact{padding:6rem 1.5rem}
+.portfolio-grid{columns:1}
+.stats-inner{grid-template-columns:repeat(2,1fr)}
+.stat-item:nth-child(2)::after,.stat-item:nth-child(4)::after{display:none}
+.form-row{grid-template-columns:1fr}
+footer{padding:3rem 1.5rem 2rem}
+.footer-nav{gap:2rem}
+.hero-btns{flex-direction:column;align-items:center}
+.portfolio-header{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+.stats-inner{grid-template-columns:1fr 1fr}
+.stat-item::after{display:none}
+}
+
+/* ===== logo images ===== */
+.nav-logo-img{height:44px;width:auto;display:block;border-radius:8px}
+.loader-logo-img{width:min(180px,50vw);height:auto;border-radius:16px}
+/* ===== one-row gallery ===== */
+#portfolio{overflow:hidden}
+.gallery{position:relative;max-width:1200px;margin:0 auto}
+.g-track{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:1.6rem .5rem 2rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.g-track::-webkit-scrollbar{display:none}
+.g-slide{flex:0 0 clamp(240px,30%,360px);margin:0!important;scroll-snap-align:center;border:0!important;overflow:visible!important;transform:rotate(var(--tilt,0deg));transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.g-slide:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+.g-slide.g-broken{display:none}
+.g-glass{position:relative;padding:10px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.4)}
+.g-glass .portfolio-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block;transform:none!important}
+.g-shine{position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);background-size:250% 100%;background-position:150% 0;animation:gShine 5s ease-in-out infinite}
+@keyframes gShine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
+.g-track.shake .g-slide{animation:gShake .55s ease}
+@keyframes gShake{0%{transform:rotate(var(--tilt))}20%{transform:rotate(calc(var(--tilt) - 4deg)) translateY(-4px)}40%{transform:rotate(calc(var(--tilt) + 4deg)) translateY(2px)}60%{transform:rotate(calc(var(--tilt) - 2deg))}80%{transform:rotate(calc(var(--tilt) + 1.5deg))}100%{transform:rotate(var(--tilt))}}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--border2);background:rgba(10,10,10,.75);backdrop-filter:blur(10px);color:var(--accent);font-size:1.1rem;cursor:pointer;transition:all .25s}
+.g-arrow:hover{background:var(--accent);color:#050505}
+.g-arrow:active{transform:translateY(-50%) scale(.92)}
+.g-prev{left:-6px}.g-next{right:-6px}
+.g-count{text-align:center;font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.2em;color:var(--muted);margin-top:.5rem}
+/* ===== footer credit ===== */
+/* ===== mobile fit ===== */
+html,body{max-width:100%;overflow-x:hidden}
+img{max-width:100%}
+@media(hover:none),(pointer:coarse){
+ body,a,button,.nav-cta,.hamburger,.form-submit,.filter-btn,.portfolio-item,.social-btn,.lightbox-close{cursor:auto!important}
+ #cursor,#cursor-ring,#mouse-glow{display:none!important}
+}
+@media(max-width:768px){
+ .nav-logo-img{height:36px}
+ .g-slide{flex-basis:78%}
+ .g-arrow{width:42px;height:42px}
+ .g-prev{left:2px}.g-next{right:2px}
+ .hero-name{font-size:clamp(2.4rem,13vw,4rem)!important;word-break:break-word}
+ .hero-title{font-size:1rem}
+ #hero{min-height:100svh;height:auto;padding:7rem 0 5rem}
+ .section-title{font-size:clamp(2rem,10vw,3rem)}
+ .footer-top{flex-direction:column}
+ .footer-bottom{flex-direction:column;align-items:flex-start}
+ .lightbox img{max-width:96vw}
+ .orb{display:none}
+}
+.footer-credit{display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;width:100%;padding-top:2rem;margin-top:1.5rem;border-top:1px solid var(--border);text-align:center}
+.fc-logo{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:768px){.fc-logo{width:64px;height:64px}}
+.footer-credit{flex-direction:column}
+.hero-content{width:100%}
+.hn-main{display:block;white-space:nowrap}
+.hn-sub{display:inline-block;max-width:100%;white-space:normal}
+.fc-text{font-family:'Cairo','Tahoma',Arial,sans-serif;font-size:.9rem;color:var(--muted);letter-spacing:0;margin:0}
+.fc-logo{width:auto!important;height:auto!important;max-width:170px;object-fit:contain!important;border-radius:0!important;display:block}
+@media(max-width:768px){.fc-logo{max-width:140px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/enhance.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="mouse-glow"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<canvas id="particles"></canvas>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-name" id="lightbox-name"></div>
+</div>
+
+<div id="loader">
+  <img src="https://i.postimg.cc/Ss6ZZCY6/MY-WEBSITE-ICON.jpg" alt="The Snake" class="loader-logo-img">
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+  <div class="loader-pct" id="loader-pct">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="#hero" class="nav-logo" aria-label="Home"><img src="https://i.postimg.cc/Ss6ZZCY6/MY-WEBSITE-ICON.jpg" alt="The Snake logo" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-en="About">About</a></li>
+    <li><a href="#portfolio" data-en="Work">Work</a></li>
+    <li><a href="#archive" data-en="Archive">Archive</a></li>
+    <li><a href="#pricing" data-en="Pricing">Pricing</a></li>
+    <li><a href="#testimonials" data-en="Reviews">Reviews</a></li>
+    <li><a href="#contact" data-en="Contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" data-en="Hire Me">Hire Me</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link" data-en="About">About</a>
+  <a href="#portfolio" class="mobile-link" data-en="Work">Work</a>
+  <a href="#archive" class="mobile-link" data-en="Archive">Archive</a>
+  <a href="#pricing" class="mobile-link" data-en="Pricing">Pricing</a>
+  <a href="#testimonials" class="mobile-link" data-en="Reviews">Reviews</a>
+  <a href="#contact" class="mobile-link" data-en="Contact">Contact</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-en="Portfolio 2025–2026 — Creative Excellence">Portfolio 2025–2026 — Creative Excellence</div>
+    <h1 class="hero-name"><span class="hn-main">THE SNAKE</span><span class="hn-sub" style="-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(200,169,110,.45);font-size:clamp(2rem,6vw,5.5rem);letter-spacing:.05em">Hossam Mohamed</span></h1>
+    <p class="hero-title" data-en="Creative Designer &amp; Visual Artist">Creative Designer <span>&amp;</span> Visual Artist</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary" data-en="View Portfolio">
+        View Portfolio
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn-ghost" data-en="Contact Me">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span data-en="Scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image-wrap reveal-left">
+      <div class="about-img-frame">
+        <img class="about-real-img" src="https://i.postimg.cc/053gHqr2/717115032-1481858559841663-2927226621399500767-n-3000x3000.png" alt="THE SNAKE — Hossam Mohamed" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none;width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1a1520,#0d1520);align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:6rem;font-weight:800;color:rgba(200,169,110,.15)">TX</div>
+      </div>
+      <div class="about-badge">
+        <div class="num">8+</div>
+        <div class="label" data-en="Years of Mastery">Years of Mastery</div>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <div class="section-label" data-en="About Me">About Me</div>
+      <h2 class="section-title"><span data-en="THE SNAKE">THE SNAKE</span><br><em data-en="Hossam Mohamed">Hossam Mohamed</em></h2>
+      <div class="divider"></div>
+      <p class="about-bio" data-en="I'm Hossam Mohamed, formerly known as Thesnake, a multidisciplinary visual artist and designer currently working under the name The Snake. Over the years, he has explored a wide range of artistic disciplines, including 3D art, visual design, digital illustration, and creative direction.">I'm Hossam Mohamed, formerly known as Thesnake, a multidisciplinary visual artist and designer currently working under the name The Snake. Over the years, he has explored a wide range of artistic disciplines, including 3D art, visual design, digital illustration, and creative direction.</p>
+      <p class="about-bio" data-en="His work blends different styles and techniques, allowing him to develop a distinctive artistic identity. Throughout his journey, The Snake has collaborated on numerous projects with artists from the rap and Shaabi music scenes, as well as with producers and creatives from various backgrounds. Driven by experimentation and a passion for visual storytelling, he continues to expand his craft and push creative boundaries across multiple mediums, constantly seeking new ways to transform ideas into impactful visual experiences.">His work blends different styles and techniques, allowing him to develop a distinctive artistic identity. Throughout his journey, The Snake has collaborated on numerous projects with artists from the rap and Shaabi music scenes, as well as with producers and creatives from various backgrounds. Driven by experimentation and a passion for visual storytelling, he continues to expand his craft and push creative boundaries across multiple mediums, constantly seeking new ways to transform ideas into impactful visual experiences.</p>
+      <div class="about-skills">
+        <span class="skill-tag">3D Art</span>
+        <span class="skill-tag">Visual Design</span>
+        <span class="skill-tag">Digital Illustration</span>
+        <span class="skill-tag">Creative Direction</span>
+        <span class="skill-tag">Album Art</span>
+        <span class="skill-tag">Branding</span>
+        <span class="skill-tag">Typography</span>
+        <span class="skill-tag">Motion Graphics</span>
+        <span class="skill-tag">Poster Design</span>
+      </div>
+      <a href="#portfolio" class="btn-primary" style="display:inline-flex;width:fit-content" data-en="Explore My Work">
+        Explore My Work
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="counter" data-target="37">0</span></div>
+      <div class="stat-label" data-en="Projects Completed">Projects Completed</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.1s">
+      <div class="stat-num"><span class="counter" data-target="120">0</span><span>+</span></div>
+      <div class="stat-label" data-en="Happy Clients">Happy Clients</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.2s">
+      <div class="stat-num"><span class="counter" data-target="8">0</span><span>+</span></div>
+      <div class="stat-label" data-en="Years Experience">Years Experience</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.3s">
+      <div class="stat-num">0</div>
+      <div class="stat-label" data-en="Design Awards">Design Awards</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.4s">
+      <div class="stat-num"><span class="counter" data-target="4">0</span></div>
+      <div class="stat-label" data-en="Countries Reached">Countries Reached</div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker Bars -->
+<div class="tickers-wrap">
+  <div class="ticker-row ticker-row--top">
+    <div class="ticker-track" id="ticker-images"></div>
+  </div>
+  <div class="ticker-row ticker-row--bottom">
+    <div class="ticker-track ticker-track--reverse" id="ticker-name"></div>
+  </div>
+</div>
+
+<!-- Portfolio -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div class="reveal">
+      <div class="section-label" data-en="Selected Work">Selected Work</div>
+      <h2 class="section-title" data-en="The Portfolio">The<br><em>Portfolio</em></h2>
+    </div>
+  </div>
+  <div class="gallery reveal">
+    <button class="g-arrow g-prev" id="g-prev" aria-label="Previous">&#10094;</button>
+    <div class="g-track" id="portfolio-grid"></div>
+    <button class="g-arrow g-next" id="g-next" aria-label="Next">&#10095;</button>
+  </div>
+  <div class="g-count" id="g-count"></div>
+</section>
+
+<!-- Cinematic Showreel -->
+<section id="showreel" aria-labelledby="showreel-title">
+  <div class="showreel-head reveal">
+    <div>
+      <div class="section-label" data-en="Showreel">Showreel</div>
+      <h2 class="section-title" id="showreel-title" data-en="Frames in Motion">Frames<br><em>in Motion</em></h2>
+    </div>
+    <p data-en="A slow cinematic walk through covers, posters and visual worlds built for the Egyptian music scene.">A slow cinematic walk through covers, posters and visual worlds built for the Egyptian music scene.</p>
+  </div>
+  <div class="show-stage reveal">
+    <div class="show-bg" aria-hidden="true"></div>
+    <div class="show-panels">
+      <div class="show-panel"><img class="on" src="assets/gallery/the-snake-typography-1080.webp" srcset="assets/gallery/the-snake-typography-640.webp 640w, assets/gallery/the-snake-typography-1080.webp 1080w, assets/gallery/the-snake-typography-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="THE SNAKE &quot; TYPOGRAPHY — artwork by THE SNAKE" decoding="async" loading="eager"><img class="" src="assets/gallery/abyad-fe-a7mar-official-cover-1080.webp" srcset="assets/gallery/abyad-fe-a7mar-official-cover-640.webp 640w, assets/gallery/abyad-fe-a7mar-official-cover-1080.webp 1080w, assets/gallery/abyad-fe-a7mar-official-cover-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="ABYAD FE A7MAR OFFICIAL COVER — artwork by THE SNAKE" decoding="async" loading="lazy"><img class="" src="assets/gallery/maza-law-episode-5-1080.webp" srcset="assets/gallery/maza-law-episode-5-640.webp 640w, assets/gallery/maza-law-episode-5-1080.webp 1080w, assets/gallery/maza-law-episode-5-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="MAZA LAW EPISODE 5 — artwork by THE SNAKE" decoding="async" loading="lazy"><img class="" src="assets/gallery/12-dareba-intro-ebtehal-matet-1080.webp" srcset="assets/gallery/12-dareba-intro-ebtehal-matet-640.webp 640w, assets/gallery/12-dareba-intro-ebtehal-matet-1080.webp 1080w, assets/gallery/12-dareba-intro-ebtehal-matet-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="12% dareba &quot;intro&quot; ebtehal matet — artwork by THE SNAKE" decoding="async" loading="lazy"></div>
+      <div class="show-panel"><img class="on" src="assets/gallery/daheya-ya-samra-official-cover-1080.webp" srcset="assets/gallery/daheya-ya-samra-official-cover-640.webp 640w, assets/gallery/daheya-ya-samra-official-cover-1080.webp 1080w, assets/gallery/daheya-ya-samra-official-cover-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="DAHEYA YA SAMRA OFFICIAL COVER — artwork by THE SNAKE" decoding="async" loading="eager"><img class="" src="assets/gallery/kolak-3agebny-1080.webp" srcset="assets/gallery/kolak-3agebny-640.webp 640w, assets/gallery/kolak-3agebny-1080.webp 1080w, assets/gallery/kolak-3agebny-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1591" alt="KOLAK 3AGEBNY — artwork by THE SNAKE" decoding="async" loading="lazy"><img class="" src="assets/gallery/mood-official-cover-1080.webp" srcset="assets/gallery/mood-official-cover-640.webp 640w, assets/gallery/mood-official-cover-1080.webp 1080w, assets/gallery/mood-official-cover-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="MOOD OFFICIAL COVER — artwork by THE SNAKE" decoding="async" loading="lazy"><img class="" src="assets/gallery/3-am-fan-art-1080.webp" srcset="assets/gallery/3-am-fan-art-640.webp 640w, assets/gallery/3-am-fan-art-1080.webp 1080w, assets/gallery/3-am-fan-art-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="3 AM &quot;FAN ART — artwork by THE SNAKE" decoding="async" loading="lazy"></div>
+      <div class="show-panel"><img class="on" src="assets/gallery/hartla-official-cover-1080.webp" srcset="assets/gallery/hartla-official-cover-640.webp 640w, assets/gallery/hartla-official-cover-1080.webp 1080w, assets/gallery/hartla-official-cover-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="HARTLA OFFICIAL COVER — artwork by THE SNAKE" decoding="async" loading="eager"><img class="" src="assets/gallery/12-dareba-outro-1080.webp" srcset="assets/gallery/12-dareba-outro-640.webp 640w, assets/gallery/12-dareba-outro-1080.webp 1080w, assets/gallery/12-dareba-outro-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1440" alt="12% dareba &quot;outro — artwork by THE SNAKE" decoding="async" loading="lazy"><img class="" src="assets/gallery/salam-yabn-el3abeta-1080.webp" srcset="assets/gallery/salam-yabn-el3abeta-640.webp 640w, assets/gallery/salam-yabn-el3abeta-1080.webp 1080w, assets/gallery/salam-yabn-el3abeta-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1799" alt="SALAM YABN EL3ABETA — artwork by THE SNAKE" decoding="async" loading="lazy"><img class="" src="assets/gallery/dj-snake-nomad-1080.webp" srcset="assets/gallery/dj-snake-nomad-640.webp 640w, assets/gallery/dj-snake-nomad-1080.webp 1080w, assets/gallery/dj-snake-nomad-1440.webp 1440w" sizes="(max-width:768px) 84vw, 30vw" width="1440" height="1801" alt="DJ.SNAKE &quot;NOMAD — artwork by THE SNAKE" decoding="async" loading="lazy"></div>
+      </div>
+    <div class="show-vignette" aria-hidden="true"></div>
+    <div class="show-grain" aria-hidden="true"></div>
+    <div class="show-bars" aria-hidden="true"></div>
+    <div class="show-hud" aria-hidden="true"><span><b>REC</b> &nbsp;<span data-tc>00:00:00:00</span></span><span data-scene>01 / 04</span></div>
+  </div>
+  <div class="show-dots" role="group" aria-label="Showreel scenes"><button type="button" class="on" aria-label="Scene 1"></button><button type="button" aria-label="Scene 2"></button><button type="button" aria-label="Scene 3"></button><button type="button" aria-label="Scene 4"></button></div>
+</section>
+
+<!-- Visual Archive -->
+<section id="archive" aria-labelledby="archive-title">
+  <div class="archive-head reveal">
+    <div>
+      <div class="section-label" data-en="Full Archive">Full Archive</div>
+      <h2 class="section-title" id="archive-title" data-en="Visual Archive">Visual<br><em>Archive</em></h2>
+    </div>
+    <div class="archive-count"><b>24</b> <span data-en="artworks — tap any frame to enlarge">artworks — tap any frame to enlarge</span></div>
+  </div>
+  <div class="archive-grid">
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open 12% dareba &quot;intro&quot; ebtehal matet" data-full="assets/gallery/12-dareba-intro-ebtehal-matet-1440.webp" data-name="12% dareba &quot;intro&quot; ebtehal matet" style="--ph:#60433733;aspect-ratio:1440/1440;transition-delay:0.00s"><img src="assets/gallery/12-dareba-intro-ebtehal-matet-640.webp" srcset="assets/gallery/12-dareba-intro-ebtehal-matet-640.webp 640w, assets/gallery/12-dareba-intro-ebtehal-matet-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="12% dareba &quot;intro&quot; ebtehal matet — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>12% dareba &quot;intro&quot; ebtehal matet</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open 12% dareba &quot;outro" data-full="assets/gallery/12-dareba-outro-1440.webp" data-name="12% dareba &quot;outro" style="--ph:#937d8833;aspect-ratio:1440/1440;transition-delay:0.06s"><img src="assets/gallery/12-dareba-outro-640.webp" srcset="assets/gallery/12-dareba-outro-640.webp 640w, assets/gallery/12-dareba-outro-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="12% dareba &quot;outro — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>12% dareba &quot;outro</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open 12% dareba &quot;skit" data-full="assets/gallery/12-dareba-skit-1440.webp" data-name="12% dareba &quot;skit" style="--ph:#30655a33;aspect-ratio:1440/1440;transition-delay:0.12s"><img src="assets/gallery/12-dareba-skit-640.webp" srcset="assets/gallery/12-dareba-skit-640.webp 640w, assets/gallery/12-dareba-skit-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="12% dareba &quot;skit — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>12% dareba &quot;skit</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open 3 AM &quot;FAN ART" data-full="assets/gallery/3-am-fan-art-1440.webp" data-name="3 AM &quot;FAN ART" style="--ph:#49484633;aspect-ratio:1440/1440;transition-delay:0.18s"><img src="assets/gallery/3-am-fan-art-640.webp" srcset="assets/gallery/3-am-fan-art-640.webp 640w, assets/gallery/3-am-fan-art-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="3 AM &quot;FAN ART — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>3 AM &quot;FAN ART</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open 3WASF WITH &quot;OTT" data-full="assets/gallery/3wasf-with-ott-1440.webp" data-name="3WASF WITH &quot;OTT" style="--ph:#4a484733;aspect-ratio:1080/1080;transition-delay:0.00s"><img src="assets/gallery/3wasf-with-ott-640.webp" srcset="assets/gallery/3wasf-with-ott-640.webp 640w, assets/gallery/3wasf-with-ott-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1080" height="1080" alt="3WASF WITH &quot;OTT — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>3WASF WITH &quot;OTT</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open ABO EL LEEF PROJECT" data-full="assets/gallery/abo-el-leef-project-1440.webp" data-name="ABO EL LEEF PROJECT" style="--ph:#c3ab9233;aspect-ratio:1440/1440;transition-delay:0.06s"><img src="assets/gallery/abo-el-leef-project-640.webp" srcset="assets/gallery/abo-el-leef-project-640.webp 640w, assets/gallery/abo-el-leef-project-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="ABO EL LEEF PROJECT — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>ABO EL LEEF PROJECT</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open ABYAD FE A7MAR OFFICIAL COVER" data-full="assets/gallery/abyad-fe-a7mar-official-cover-1440.webp" data-name="ABYAD FE A7MAR OFFICIAL COVER" style="--ph:#794e2533;aspect-ratio:1440/1440;transition-delay:0.12s"><img src="assets/gallery/abyad-fe-a7mar-official-cover-640.webp" srcset="assets/gallery/abyad-fe-a7mar-official-cover-640.webp 640w, assets/gallery/abyad-fe-a7mar-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="ABYAD FE A7MAR OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>ABYAD FE A7MAR OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open AL ARBA3" data-full="assets/gallery/al-arba3-1440.webp" data-name="AL ARBA3" style="--ph:#57766c33;aspect-ratio:1440/1440;transition-delay:0.18s"><img src="assets/gallery/al-arba3-640.webp" srcset="assets/gallery/al-arba3-640.webp 640w, assets/gallery/al-arba3-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="AL ARBA3 — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>AL ARBA3</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open DAHEYA YA SAMRA OFFICIAL COVER" data-full="assets/gallery/daheya-ya-samra-official-cover-1440.webp" data-name="DAHEYA YA SAMRA OFFICIAL COVER" style="--ph:#32271e33;aspect-ratio:1440/1440;transition-delay:0.00s"><img src="assets/gallery/daheya-ya-samra-official-cover-640.webp" srcset="assets/gallery/daheya-ya-samra-official-cover-640.webp 640w, assets/gallery/daheya-ya-samra-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="DAHEYA YA SAMRA OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>DAHEYA YA SAMRA OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open DJ.SNAKE &quot;NOMAD" data-full="assets/gallery/dj-snake-nomad-1440.webp" data-name="DJ.SNAKE &quot;NOMAD" style="--ph:#806e6433;aspect-ratio:1440/1801;transition-delay:0.06s"><img src="assets/gallery/dj-snake-nomad-640.webp" srcset="assets/gallery/dj-snake-nomad-640.webp 640w, assets/gallery/dj-snake-nomad-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1801" alt="DJ.SNAKE &quot;NOMAD — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>DJ.SNAKE &quot;NOMAD</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open DOWN OFFICIAL COVER" data-full="assets/gallery/down-official-cover-1440.webp" data-name="DOWN OFFICIAL COVER" style="--ph:#47453d33;aspect-ratio:1440/1440;transition-delay:0.12s"><img src="assets/gallery/down-official-cover-640.webp" srcset="assets/gallery/down-official-cover-640.webp 640w, assets/gallery/down-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="DOWN OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>DOWN OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open HALS INTRO OFFICIAL COVER" data-full="assets/gallery/hals-intro-official-cover-1440.webp" data-name="HALS INTRO OFFICIAL COVER" style="--ph:#6c716c33;aspect-ratio:1440/1440;transition-delay:0.18s"><img src="assets/gallery/hals-intro-official-cover-640.webp" srcset="assets/gallery/hals-intro-official-cover-640.webp 640w, assets/gallery/hals-intro-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="HALS INTRO OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>HALS INTRO OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open HARTLA OFFICIAL COVER" data-full="assets/gallery/hartla-official-cover-1440.webp" data-name="HARTLA OFFICIAL COVER" style="--ph:#77845733;aspect-ratio:1440/1440;transition-delay:0.00s"><img src="assets/gallery/hartla-official-cover-640.webp" srcset="assets/gallery/hartla-official-cover-640.webp 640w, assets/gallery/hartla-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="HARTLA OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>HARTLA OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open KOLAK 3AGEBNY" data-full="assets/gallery/kolak-3agebny-1440.webp" data-name="KOLAK 3AGEBNY" style="--ph:#a5857833;aspect-ratio:1440/1591;transition-delay:0.06s"><img src="assets/gallery/kolak-3agebny-640.webp" srcset="assets/gallery/kolak-3agebny-640.webp 640w, assets/gallery/kolak-3agebny-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1591" alt="KOLAK 3AGEBNY — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>KOLAK 3AGEBNY</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open LSTAKOZA 5556 OFFICIAL COVER" data-full="assets/gallery/lstakoza-5556-official-cover-1440.webp" data-name="LSTAKOZA 5556 OFFICIAL COVER" style="--ph:#47527933;aspect-ratio:1440/1440;transition-delay:0.12s"><img src="assets/gallery/lstakoza-5556-official-cover-640.webp" srcset="assets/gallery/lstakoza-5556-official-cover-640.webp 640w, assets/gallery/lstakoza-5556-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="LSTAKOZA 5556 OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>LSTAKOZA 5556 OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open MAZA LAW EPISODE 4" data-full="assets/gallery/maza-law-episode-4-1440.webp" data-name="MAZA LAW EPISODE 4" style="--ph:#43494533;aspect-ratio:1440/1440;transition-delay:0.18s"><img src="assets/gallery/maza-law-episode-4-640.webp" srcset="assets/gallery/maza-law-episode-4-640.webp 640w, assets/gallery/maza-law-episode-4-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="MAZA LAW EPISODE 4 — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>MAZA LAW EPISODE 4</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open MAZA LAW EPISODE 5" data-full="assets/gallery/maza-law-episode-5-1440.webp" data-name="MAZA LAW EPISODE 5" style="--ph:#b6a6a333;aspect-ratio:1440/1440;transition-delay:0.00s"><img src="assets/gallery/maza-law-episode-5-640.webp" srcset="assets/gallery/maza-law-episode-5-640.webp 640w, assets/gallery/maza-law-episode-5-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="MAZA LAW EPISODE 5 — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>MAZA LAW EPISODE 5</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open MAZA LAW PROJECT" data-full="assets/gallery/maza-law-project-1440.webp" data-name="MAZA LAW PROJECT" style="--ph:#9b959233;aspect-ratio:1440/1440;transition-delay:0.06s"><img src="assets/gallery/maza-law-project-640.webp" srcset="assets/gallery/maza-law-project-640.webp 640w, assets/gallery/maza-law-project-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="MAZA LAW PROJECT — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>MAZA LAW PROJECT</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open MAZA LAW &quot;SKIT" data-full="assets/gallery/maza-law-skit-1440.webp" data-name="MAZA LAW &quot;SKIT" style="--ph:#89867d33;aspect-ratio:1440/1440;transition-delay:0.12s"><img src="assets/gallery/maza-law-skit-640.webp" srcset="assets/gallery/maza-law-skit-640.webp 640w, assets/gallery/maza-law-skit-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="MAZA LAW &quot;SKIT — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>MAZA LAW &quot;SKIT</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open MOOD OFFICIAL COVER" data-full="assets/gallery/mood-official-cover-1440.webp" data-name="MOOD OFFICIAL COVER" style="--ph:#21292633;aspect-ratio:1440/1440;transition-delay:0.18s"><img src="assets/gallery/mood-official-cover-640.webp" srcset="assets/gallery/mood-official-cover-640.webp 640w, assets/gallery/mood-official-cover-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="MOOD OFFICIAL COVER — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>MOOD OFFICIAL COVER</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open OFFICIAL COVER OF 12% DAREBA" data-full="assets/gallery/official-cover-of-12-dareba-1440.webp" data-name="OFFICIAL COVER OF 12% DAREBA" style="--ph:#61275133;aspect-ratio:1440/1440;transition-delay:0.00s"><img src="assets/gallery/official-cover-of-12-dareba-640.webp" srcset="assets/gallery/official-cover-of-12-dareba-640.webp 640w, assets/gallery/official-cover-of-12-dareba-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="OFFICIAL COVER OF 12% DAREBA — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>OFFICIAL COVER OF 12% DAREBA</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open PARANORMAL" data-full="assets/gallery/paranormal-1440.webp" data-name="PARANORMAL" style="--ph:#3e2c2333;aspect-ratio:1440/1837;transition-delay:0.06s"><img src="assets/gallery/paranormal-640.webp" srcset="assets/gallery/paranormal-640.webp 640w, assets/gallery/paranormal-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1837" alt="PARANORMAL — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Album Art</small><span>PARANORMAL</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open SALAM YABN EL3ABETA" data-full="assets/gallery/salam-yabn-el3abeta-1440.webp" data-name="SALAM YABN EL3ABETA" style="--ph:#767f7b33;aspect-ratio:1440/1799;transition-delay:0.12s"><img src="assets/gallery/salam-yabn-el3abeta-640.webp" srcset="assets/gallery/salam-yabn-el3abeta-640.webp 640w, assets/gallery/salam-yabn-el3abeta-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1799" alt="SALAM YABN EL3ABETA — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Cover Art</small><span>SALAM YABN EL3ABETA</span></figcaption></figure>
+    <figure class="archive-item reveal" tabindex="0" role="button" aria-label="Open THE SNAKE &quot; TYPOGRAPHY" data-full="assets/gallery/the-snake-typography-1440.webp" data-name="THE SNAKE &quot; TYPOGRAPHY" style="--ph:#54775333;aspect-ratio:1440/1440;transition-delay:0.18s"><img src="assets/gallery/the-snake-typography-640.webp" srcset="assets/gallery/the-snake-typography-640.webp 640w, assets/gallery/the-snake-typography-1080.webp 1080w" sizes="(max-width:380px) 100vw, (max-width:768px) 50vw, (max-width:1100px) 33vw, 25vw" width="1440" height="1440" alt="THE SNAKE &quot; TYPOGRAPHY — design by THE SNAKE" loading="lazy" decoding="async" draggable="false"><figcaption><small>Visual Design</small><span>THE SNAKE &quot; TYPOGRAPHY</span></figcaption></figure>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header reveal">
+      <div class="section-label" data-en="Investment">Investment</div>
+      <h2 class="section-title" data-en="Choose Your Package">Choose Your<br><em>Package</em></h2>
+      <p data-en="Premium design services tailored to your vision and budget.">Premium design services tailored to your vision and budget.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal" style="transition-delay:.1s">
+        <div class="pricing-tier" data-en="Starter">Starter</div>
+        <div class="pricing-price"><sup style="font-size:1.1rem;color:var(--accent)">EGP</sup>250</div>
+        <div class="pricing-price-note" data-en="per project">per project</div>
+        <ul class="pricing-features">
+          <li data-en="3 Original Concepts">3 Original Concepts</li>
+          <li data-en="Unlimited Revisions">Unlimited Revisions</li>
+          <li data-en="Source Files (AI/PSD)">Source Files (AI/PSD)</li>
+          <li data-en="Commercial Use License">Commercial Use License</li>
+          <li data-en="3-Day Priority Delivery">3-Day Priority Delivery</li>
+          <li data-en="Brand Style Guide">Brand Style Guide</li>
+          <li data-en="Print-Ready Files">Print-Ready Files</li>
+        </ul>
+        <a href="#" class="pricing-btn wa-btn" data-package="Starter — 250 EGP" data-en="Get Started">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured reveal" style="transition-delay:.2s">
+        <div class="pricing-badge" data-en="Popular">Popular</div>
+        <div class="pricing-tier" data-en="Professional Package">Professional Package</div>
+        <div class="pricing-price"><sup style="font-size:1.1rem;color:var(--accent)">EGP</sup>1500</div>
+        <div class="pricing-price-note" data-en="complete package">complete package</div>
+        <ul class="pricing-features">
+          <li data-en="1 Original Design Concept">1 Original Design Concept</li>
+          <li data-en="High Resolution Files">High Resolution Files</li>
+          <li data-en="Commercial Use License">Commercial Use License</li>
+          <li data-en="2 Revision Rounds">2 Revision Rounds</li>
+          <li data-en="5-Day Delivery">5-Day Delivery</li>
+          <li data-en="Source Files">Source Files</li>
+          <li data-en="Priority Support">Priority Support</li>
+        </ul>
+        <a href="#" class="pricing-btn wa-btn" data-package="Professional Package — 1500 EGP" data-en="Get Started">Get Started</a>
+      </div>
+
+      <div class="pricing-card reveal" style="transition-delay:.3s">
+        <div class="pricing-tier" data-en="Premium">Premium</div>
+        <div class="pricing-price"><sup style="font-size:1.1rem;color:var(--accent)">EGP</sup>600</div>
+        <div class="pricing-price-note" data-en="complete package">complete package</div>
+        <ul class="pricing-features">
+          <li data-en="Full Brand Identity System">Full Brand Identity System</li>
+          <li data-en="Unlimited Concepts & Revisions">Unlimited Concepts &amp; Revisions</li>
+          <li data-en="All Source Files">All Source Files</li>
+          <li data-en="Full Commercial Rights">Full Commercial Rights</li>
+          <li data-en="Priority 24/7 Support">Priority 24/7 Support</li>
+          <li data-en="Brand Guidelines Doc">Brand Guidelines Doc</li>
+          <li data-en="Social Media Kit">Social Media Kit</li>
+          <li data-en="3-Month Support">3-Month Support</li>
+        </ul>
+        <a href="#" class="pricing-btn wa-btn" data-package="Premium — 600 EGP" data-en="Get Started">Get Started</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header reveal">
+      <div class="section-label" data-en="Client Reviews">Client Reviews</div>
+      <h2 class="section-title" data-en="What They Say">What They<br><em>Say</em></h2>
+    </div>
+    <div class="testimonial-track reveal">
+      <div class="testimonial active">
+        <p class="testimonial-quote" data-en="Thesnake transformed our brand from forgettable to iconic. The depth of creative thinking and flawless execution put him in a league entirely his own.">Thesnake transformed our brand from forgettable to iconic. The depth of creative thinking and flawless execution put him in a league entirely his own.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div class="author-info"><div class="author-name">Sofia Laurent</div><div class="author-role">CEO — Luminary Studios</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote" data-en="The album artwork was beyond anything we imagined. It captured the soul of the music visually. We sold out merch in 48 hours.">The album artwork was beyond anything we imagined. It captured the soul of the music visually. We sold out merch in 48 hours.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JR</div>
+          <div class="author-info"><div class="author-name">Jordan Reeves</div><div class="author-role">Recording Artist — Republic Records</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote" data-en="Working with Hossam is effortless. He listens deeply, delivers brilliantly, and the turnaround was faster than any agency we've tried.">Working with Hossam is effortless. He listens deeply, delivers brilliantly, and the turnaround was faster than any agency we've tried.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div class="author-info"><div class="author-name">Arjun Mehra</div><div class="author-role">Founder — Stellarpath</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="t-dots">
+      <div class="t-dot active"></div><div class="t-dot"></div><div class="t-dot"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal-left">
+      <div class="section-label" data-en="Get In Touch">Get In Touch</div>
+      <h2 class="section-title" data-en="Let's Build Something Iconic">Let's Build<br>Something<br><em>Iconic</em></h2>
+      <div class="divider"></div>
+      <p class="contact-bio" data-en="Have a vision that needs bringing to life? I'm available for freelance projects, brand partnerships, and creative collaborations worldwide.">Have a vision that needs bringing to life? I'm available for freelance projects, brand partnerships, and creative collaborations worldwide.</p>
+      <div class="contact-links">
+        <a href="mailto:hossammohammed43854@gmail.com" class="contact-link-item">
+          <span class="contact-link-icon">✉</span>
+          <div><div class="contact-link-label" data-en="Email">Email</div><div class="contact-link-val">hossammohammed43854@gmail.com</div></div>
+        </a>
+        <a href="https://wa.me/201033058165" target="_blank" class="contact-link-item">
+          <span class="contact-link-icon">◎</span>
+          <div><div class="contact-link-label" data-en="WhatsApp">WhatsApp</div><div class="contact-link-val">01033058165 — THE SNAKE</div></div>
+        </a>
+        <div class="contact-link-item" style="cursor:default">
+          <span class="contact-link-icon">▲</span>
+          <div><div class="contact-link-label" data-en="Location">Location</div><div class="contact-link-val" data-en="Egypt — Available Worldwide">Egypt — Available Worldwide</div></div>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/taipanx1__?igsh=MTJtZGRlaDlnbTkzcw==" target="_blank" class="social-btn" title="Instagram">Ig</a>
+        <a href="https://pin.it/6GZXsmom0" target="_blank" class="social-btn" title="Pinterest">Pi</a>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-en="Your Name">Your Name</label>
+            <input type="text" id="c-name" data-placeholder-en="John Doe" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label data-en="Email Address">Email Address</label>
+            <input type="email" id="c-email" data-placeholder-en="john@company.com" placeholder="john@company.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-en="Project Type">Project Type</label>
+            <select id="c-type">
+              <option value="" disabled selected>Select a service</option>
+              <option>Brand Identity</option>
+              <option>Logo Design</option>
+              <option>Poster Design</option>
+              <option>Album Artwork</option>
+              <option>Social Media Design</option>
+              <option>3D Art</option>
+              <option>Digital Illustration</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-en="Budget Range">Budget Range</label>
+            <select id="c-budget">
+              <option value="" disabled selected>Select budget</option>
+              <option>Under 500 EGP</option>
+              <option>500–1000 EGP</option>
+              <option>1000–3000 EGP</option>
+              <option>3000+ EGP</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-en="Tell Me About Your Project">Tell Me About Your Project</label>
+          <textarea id="c-msg" data-placeholder-en="Describe your vision, goals, and any references..." placeholder="Describe your vision, goals, and any references..."></textarea>
+        </div>
+        <button type="button" class="form-submit" id="send-wa-btn">
+          <span data-en="Send via WhatsApp">Send via WhatsApp</span>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">The <span>Snake</span></div>
+        <div class="footer-tagline" data-en="THE SNAKE — Creative Design & Visual Art 2026">THE SNAKE — Creative Design & Visual Art 2025–2026</div>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h5 data-en="Navigation">Navigation</h5>
+          <ul>
+            <li><a href="#about" data-en="About">About</a></li>
+            <li><a href="#portfolio" data-en="Portfolio">Portfolio</a></li>
+            <li><a href="#archive" data-en="Archive">Archive</a></li>
+            <li><a href="#pricing" data-en="Pricing">Pricing</a></li>
+            <li><a href="#testimonials" data-en="Reviews">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h5 data-en="Services">Services</h5>
+          <ul>
+            <li><a href="#contact" data-en="Brand Identity">Brand Identity</a></li>
+            <li><a href="#contact" data-en="Album Art">Album Art</a></li>
+            <li><a href="#contact" data-en="3D Art">3D Art</a></li>
+            <li><a href="#contact" data-en="Digital Art">Digital Art</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h5 data-en="Connect">Connect</h5>
+          <ul>
+            <li><a href="https://www.instagram.com/taipanx1__?igsh=MTJtZGRlaDlnbTkzcw==" target="_blank">Instagram</a></li>
+            <li><a href="https://pin.it/6GZXsmom0" target="_blank">Pinterest</a></li>
+            <li><a href="mailto:hossammohammed43854@gmail.com">Email</a></li>
+            <li><a href="https://wa.me/201033058165" target="_blank">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-en="© 2026 Hossam Mohamed — THE SNAKE. All rights reserved.">© 2026 Hossam Mohamed — THE SNAKE. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/taipanx1__?igsh=MTJtZGRlaDlnbTkzcw==" target="_blank" class="social-btn">Ig</a>
+        <a href="https://pin.it/6GZXsmom0" target="_blank" class="social-btn">Pi</a>
+      </div>
+    </div>
+    <div class="footer-credit"><p class="fc-text" dir="rtl" lang="ar">تم إنشاء الموقع بواسطة شركة Faresi Group</p><img class="fc-logo" src="logo/faresi-logo-dark-bg.png" alt="FARESi GROUP"></div>
+    <div class="footer-credit gstar-credit" style="border-top:0;margin-top:0;padding-top:1rem;gap:.7rem"><p class="fc-text">Designed by GSTAR</p><img class="fc-logo" src="https://i.postimg.cc/tTBf5GsX/G-STAR-LOGO.png" alt="GSTAR" loading="lazy" onerror="this.style.display='none'"></div>
+  </div>
+</footer>
+
+<script>
+// ── Fit hero name so THE SNAKE is always fully visible ──
+function fitHeroName(){
+  const el=document.querySelector('.hn-main'); if(!el) return;
+  const box=el.parentElement; el.style.fontSize='';
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  const avail=box.clientWidth-6;
+  const textW=()=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width;};
+  while(textW()>avail && fs>18){ fs*=.96; el.style.fontSize=fs+'px'; }
+}
+window.addEventListener('DOMContentLoaded',fitHeroName);
+window.addEventListener('load',fitHeroName);
+window.addEventListener('resize',fitHeroName);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHeroName);
+// ── Loader ──
+const bar=document.getElementById('loader-bar'),pct=document.getElementById('loader-pct'),loader=document.getElementById('loader');
+let progress=0;
+const li=setInterval(()=>{progress+=Math.random()*12;if(progress>=100){progress=100;clearInterval(li);setTimeout(()=>loader.classList.add('hidden'),300)}bar.style.width=progress+'%';pct.textContent=Math.floor(progress)+'%';},80);
+
+// ── Cursor ──
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring'),glow=document.getElementById('mouse-glow');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';glow.style.left=mx+'px';glow.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.addEventListener('mouseover',e=>{if(e.target.matches('a,button,.portfolio-item,.filter-btn,.t-dot,.social-btn,.skill-tag,.wa-btn')){ring.style.width='60px';ring.style.height='60px';ring.style.borderColor='rgba(200,169,110,.8)';cursor.style.width='6px';cursor.style.height='6px';}});
+document.addEventListener('mouseout',e=>{if(e.target.matches('a,button,.portfolio-item,.filter-btn,.t-dot,.social-btn,.skill-tag,.wa-btn')){ring.style.width='40px';ring.style.height='40px';ring.style.borderColor='rgba(200,169,110,.5)';cursor.style.width='10px';cursor.style.height='10px';}});
+
+// ── Particles ──
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<80;i++)pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.4,a:Math.random()*.5+.1,color:Math.random()>.6?'200,169,110':Math.random()>.5?'155,111,255':'79,209,197'});
+(function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${p.color},${p.a})`;ctx.fill();});requestAnimationFrame(draw);})();
+
+// ── Nav ──
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+const ham=document.getElementById('hamburger'),mm=document.getElementById('mobile-menu');
+ham.addEventListener('click',()=>mm.classList.toggle('open'));
+document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>mm.classList.remove('open')));
+
+// ── Reveal ──
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// ── Counters ──
+const cObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done='1';const t=+e.target.dataset.target;let c=0;const s=t/60;const ti=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(ti);}e.target.textContent=Math.floor(c);},25);}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+
+// ── Lightbox ──
+function openLightbox(src,name){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox-name').textContent=name;document.getElementById('lightbox').classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
+// ── WhatsApp pricing buttons ──
+document.querySelectorAll('.wa-btn').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.preventDefault();
+    const pkg=btn.getAttribute('data-package')||'';
+    const msg=encodeURIComponent(`Hello THE SNAKE 👋\nI'm interested in: ${pkg}\nI'd like to ask about this offer.`);
+    window.open(`https://wa.me/201033058165?text=${msg}`,'_blank');
+  });
+});
+
+// ── Contact form → WhatsApp ──
+document.getElementById('send-wa-btn').addEventListener('click',()=>{
+  const name=document.getElementById('c-name').value||'—';
+  const email=document.getElementById('c-email').value||'—';
+  const type=document.getElementById('c-type').value||'—';
+  const budget=document.getElementById('c-budget').value||'—';
+  const msg=document.getElementById('c-msg').value||'—';
+  const text=encodeURIComponent(`Hello THE SNAKE 👋\n\n*Name:* ${name}\n*Email:* ${email}\n*Project type:* ${type}\n*Budget:* ${budget}\n*Message:* ${msg}`);
+  window.open(`https://wa.me/201033058165?text=${text}`,'_blank');
+});
+
+// ── Portfolio ──
+const projects=[
+  {cat:'digitalart', name:'Color Flood',       img:'https://i.postimg.cc/KzbYkQ0C/color-flood.jpg'},
+  {cat:'albumart',   name:'3ALA 3ENII',             img:'https://i.postimg.cc/J761M1CS/3ALA-3ENII.png'},
+  {cat:'poster',     name:'Downn',                 img:'https://i.postimg.cc/0NfTnf8W/Downn.png'},
+  {cat:'branding',   name:'HARTLA',                img:'https://i.postimg.cc/brG4zfQP/HARTLA.jpg'},
+  {cat:'poster',     name:'SOGARA FADA2EYA',        img:'https://i.postimg.cc/c4nP2Zx0/SOGARA-FADA2EYA.jpg'},
+  {cat:'albumart',   name:'3OMRAK SHOFT 7AD BEYAKOL RAML',img:'https://i.postimg.cc/fTBrxq5V/3OMRAK-SHOFT-7AD-BEYAKOL-RAML.jpg'},
+  {cat:'albumart',   name:'3SHWA2Y',               img:'https://i.postimg.cc/FHznGbn2/3SHWA2Y.jpg'},
+  {cat:'3dart',      name:'2000 WKAM',            img:'https://i.postimg.cc/wjRQ7wrz/2000-WKAM.jpg'},
+  {cat:'albumart',   name:'ALTHO3BANEYA',            img:'https://i.postimg.cc/CKjC4zYc/ALTHO3BANEYA.jpg'},
+  {cat:'poster',     name:'DO ABYUSIF',           img:'https://i.postimg.cc/y65Jk7C4/DO-ABYUSIF.jpg'},
+  {cat:'digitalart', name:'EDTRAB',              img:'https://i.postimg.cc/mkFgQFW4/EDTRAB.jpg'},
+  {cat:'albumart',   name:'ESHTERY DEMA8AK',         img:'https://i.postimg.cc/HW5JcfYv/ESHTERY-DEMA8AK.jpg'},
+  {cat:'branding',   name:'THE SNAKE — Self Branding', img:'https://i.postimg.cc/gcZWYpzF/MTRKZSH-3SHAN-MTHAYESSH.jpg'},
+,
+  // ---- NEW IMAGES (replace each with the direct i.postimg.cc link) ----
+  {cat:'digitalart', name:'Design 13', img:'https://postimg.cc/06k7X6Lx'},
+  {cat:'digitalart', name:'Design 14', img:'https://postimg.cc/06k7X6Lq'},
+  {cat:'digitalart', name:'Design 15', img:'https://postimg.cc/cKxfkKPV'},
+  {cat:'digitalart', name:'Design 16', img:'https://postimg.cc/0zdpCGXz'},
+  {cat:'digitalart', name:'Design 17', img:'https://postimg.cc/4Kfp2KjL'},
+  {cat:'digitalart', name:'Design 18', img:'https://postimg.cc/JyrjYy98'},
+  {cat:'digitalart', name:'Design 19', img:'https://postimg.cc/PLSYgXjd'},
+  {cat:'digitalart', name:'Design 20', img:'https://postimg.cc/jWxy3WGd'},
+  {cat:'digitalart', name:'Design 21', img:'https://postimg.cc/yJLcM1H4'},
+  {cat:'digitalart', name:'Design 22', img:'https://postimg.cc/jWMPpxbb'},
+  {cat:'digitalart', name:'Design 23', img:'https://postimg.cc/p9szwWHv'},
+  {cat:'digitalart', name:'Design 24', img:'https://postimg.cc/p9szwWH2'},
+  {cat:'digitalart', name:'Design 25', img:'https://postimg.cc/wtwLCqpx'},
+  {cat:'digitalart', name:'Design 26', img:'https://postimg.cc/67MnkWX5'},
+  {cat:'digitalart', name:'Design 27', img:'https://postimg.cc/cvNRYkhr'},
+  {cat:'digitalart', name:'Design 28', img:'https://postimg.cc/4YT6t2PY'},
+  {cat:'digitalart', name:'Design 29', img:'https://postimg.cc/JsWNJYxD'},
+  {cat:'digitalart', name:'Design 30', img:'https://postimg.cc/CRVGDr7Z'},
+  {cat:'digitalart', name:'Design 31', img:'https://postimg.cc/Xr0fF1LB'},
+  {cat:'digitalart', name:'Design 32', img:'https://postimg.cc/tsH3Pvkx'},
+  {cat:'digitalart', name:'Design 33', img:'https://postimg.cc/dhm89RNZ'},
+  {cat:'digitalart', name:'Design 34', img:'https://postimg.cc/18cpK07X'},
+  {cat:'digitalart', name:'Design 35', img:'https://postimg.cc/DSdqcQpm'},
+  {cat:'digitalart', name:'Design 36', img:'https://postimg.cc/Hr4Qt0vy'}
+];
+const pgrid=document.getElementById('portfolio-grid');
+projects.forEach((p,i)=>{
+  const item=document.createElement('div');
+  item.className='portfolio-item g-slide';
+  item.style.setProperty('--tilt',(i%2?1:-1)*(1+(i%3)*.4)+'deg');
+  item.innerHTML=`
+    <div class="g-glass"><img class="portfolio-img" src="${p.img}" alt="${p.name}" loading="lazy" draggable="false"></div>
+    <div class="g-shine"></div>`;
+  item.querySelector('img').addEventListener('error',()=>{item.classList.add('g-broken');});
+  item.addEventListener('click',()=>openLightbox(p.img,p.name));
+  pgrid.appendChild(item);
+});
+const gCount=document.getElementById('g-count');
+function stepSize(){const s=pgrid.querySelector('.g-slide:not(.g-broken)');return s?s.getBoundingClientRect().width+parseFloat(getComputedStyle(pgrid).gap||0):300;}
+function updateCount(){const n=pgrid.querySelectorAll('.g-slide:not(.g-broken)').length;const i=Math.min(n,Math.round(pgrid.scrollLeft/stepSize())+1);gCount.textContent=n?`${i} / ${n}`:'';}
+function slide(dir){
+  pgrid.scrollBy({left:dir*stepSize(),behavior:'smooth'});
+  pgrid.classList.remove('shake');void pgrid.offsetWidth;pgrid.classList.add('shake');
+}
+document.getElementById('g-prev').addEventListener('click',()=>slide(-1));
+document.getElementById('g-next').addEventListener('click',()=>slide(1));
+pgrid.addEventListener('scroll',()=>requestAnimationFrame(updateCount));
+pgrid.addEventListener('animationend',()=>pgrid.classList.remove('shake'));
+window.addEventListener('load',updateCount);
+
+// ── Testimonials ──
+let tIdx=0;
+const tSlides=document.querySelectorAll('.testimonial'),tDots=document.querySelectorAll('.t-dot');
+function goTo(n){tSlides[tIdx].classList.remove('active');tDots[tIdx].classList.remove('active');tIdx=(n+tSlides.length)%tSlides.length;tSlides[tIdx].classList.add('active');tDots[tIdx].classList.add('active');}
+tDots.forEach((d,i)=>d.addEventListener('click',()=>goTo(i)));
+setInterval(()=>goTo(tIdx+1),5000);
+
+// ── Ticker 1 ──
+const tickerImgData=[
+  {src:'https://i.postimg.cc/KzbYkQ0C/color-flood.jpg',         label:'Color Flood'},
+  {src:'https://i.postimg.cc/J761M1CS/3ALA-3ENII.png',          label:'3ALA 3ENII'},
+  {src:'https://i.postimg.cc/0NfTnf8W/Downn.png',               label:'Downn'},
+  {src:'https://i.postimg.cc/brG4zfQP/HARTLA.jpg',              label:'HARTLA'},
+  {src:'https://i.postimg.cc/c4nP2Zx0/SOGARA-FADA2EYA.jpg',     label:'SOGARA FADA2EYA'},
+  {src:'https://i.postimg.cc/fTBrxq5V/3OMRAK-SHOFT-7AD-BEYAKOL-RAML.jpg', label:'3OMRAK SHOFT 7AD'},
+  {src:'https://i.postimg.cc/FHznGbn2/3SHWA2Y.jpg',             label:'3SHWA2Y'},
+  {src:'https://i.postimg.cc/wjRQ7wrz/2000-WKAM.jpg',           label:'2000 WKAM'},
+  {src:'https://i.postimg.cc/CKjC4zYc/ALTHO3BANEYA.jpg',        label:'ALTHO3BANEYA'},
+  {src:'https://i.postimg.cc/y65Jk7C4/DO-ABYUSIF.jpg',          label:"Artists' Design"},
+  {src:'https://i.postimg.cc/mkFgQFW4/EDTRAB.jpg',              label:'EDTRAB'},
+  {src:'https://i.postimg.cc/HW5JcfYv/ESHTERY-DEMA8AK.jpg',     label:'ESHTERY DEMA8AK'},
+];
+function buildImgTicker(){
+  const track=document.getElementById('ticker-images');track.innerHTML='';
+  [...tickerImgData,...tickerImgData].forEach(item=>{
+    const el=document.createElement('div');el.className='t-img-item';
+    el.innerHTML=`<div class="t-img-box"><img src="${item.src}" alt="${item.label}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0e2a,#0d0818)';this.style.display='none'"></div><span class="t-img-label">${item.label}</span><span class="t-sep">◆</span>`;
+    track.appendChild(el);
+  });
+}
+buildImgTicker();
+
+// ── Ticker 2 ──
+const nameChunksEn=[
+  {name:'THE SNAKE',tag:'Visual Artist'},{name:'Hossam Mohamed',tag:'Illustrator'},
+  {name:'THE SNAKE',tag:'Graphic Designer'},{name:'The Snake',tag:'Egyptian'},
+  {name:'THE SNAKE',tag:'Creative Director'},{name:'Hossam Mohamed',tag:'Egypt'},
+  {name:'THE SNAKE',tag:'Creative Director'},{name:'Hossam Mohamed',tag:'Egypt'},
+];
+function buildNameTicker(){
+  const track=document.getElementById('ticker-name');track.innerHTML='';
+  const chunks=nameChunksEn;
+  [...chunks,...chunks].forEach(chunk=>{
+    const el=document.createElement('div');el.className='t-name-item';
+    const hl=chunk.name.replace('THE SNAKE','<span class="hl">THE SNAKE</span>');
+    el.innerHTML=`<span class="t-name-text">${hl}</span><div class="t-name-dot"></div><span class="t-name-tag">${chunk.tag}</span><div class="t-name-dot"></div>`;
+    track.appendChild(el);
+  });
+}
+buildNameTicker();
+
+// ── Parallax ──
+let sY=0;
+window.addEventListener('scroll',()=>sY=window.scrollY);
+(function parallax(){document.querySelectorAll('.orb').forEach((o,i)=>{const s=[.04,.05,.03][i]||.04;o.style.transform=`translateY(${sY*s}px)`;});requestAnimationFrame(parallax);})();
+</script>
+<script>
+// ── Archive lightbox (reuses the existing lightbox) ──
+document.querySelectorAll('.archive-item').forEach(function(f){
+  var open=function(){openLightbox(f.dataset.full,f.dataset.name)};
+  f.addEventListener('click',open);
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+</script>
+<script src="assets/showreel.js" defer></script>
+<script src="assets/snake/snake-audio.js"></script>
+<script src="assets/snake/snake.js"></script>
+</body>
+</html>
